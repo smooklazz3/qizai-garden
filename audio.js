@@ -35,7 +35,7 @@ const Sound = (() => {
       return Promise.resolve(bytes.buffer);
     }
     const url='sound/'+name+'.bin';
-    const controller=new AbortController(),limit=setTimeout(()=>controller.abort(),10500);
+    const controller=new AbortController(),limit=setTimeout(()=>controller.abort(),20000);
     return fetch(url,{signal:controller.signal,priority}).then(res=>{
       if(!res.ok||res.redirected||(res.headers.get('content-type')||'').includes('text/html'))throw Error('Speech unavailable');
       return res.arrayBuffer();
@@ -71,10 +71,10 @@ const Sound = (() => {
     const pending=Array.from(names);
     async function take(){
       while(enabled&&hintVersion===version&&pending.length){
-        try{await loadPack(pending.shift(),'auto')}catch{/* 点击时仍能重试 */}
+        try{await loadPack(pending.shift(),'low')}catch{/* 点击时仍能重试 */}
       }
     }
-    await Promise.all([take(),take()]);
+    await take();
   }
   async function load(name){
     if(!context||!AUDIO_PARTS[name])return null;
@@ -82,21 +82,17 @@ const Sound = (() => {
     if(!jobs.has(name)){
       const [file,offset,length]=AUDIO_PARTS[name];
       const job=(async()=>{
-        for(let attempt=0;attempt<2;attempt++){
-          const start=performance.now();let pack;
-          try{
-            pack=await loadPack(file);
-            const data=await context.decodeAudioData(pack.slice(offset,offset+length));
-            cache.set(name,data);
-            if(cache.size>46)cache.delete(cache.keys().next().value);
-            return data;
-          }catch{
-            if(pack&&packs.get(file)===pack)packs.delete(file);
-            if(attempt||!enabled||performance.now()-start>4200||navigator.onLine===false)break;
-            await delay(240);
-          }
+        let pack;
+        try{
+          pack=await loadPack(file);
+          const data=await context.decodeAudioData(pack.slice(offset,offset+length));
+          cache.set(name,data);
+          if(cache.size>46)cache.delete(cache.keys().next().value);
+          return data;
+        }catch{
+          if(pack&&packs.get(file)===pack)packs.delete(file);
+          return null;
         }
-        return null;
       })().finally(()=>jobs.delete(name));
       jobs.set(name,job);
     }
@@ -112,10 +108,18 @@ const Sound = (() => {
     caption('');
   }
   function quiet(){
-    stop();
+    ++hintVersion;stop();
     if(effects){effects.disconnect();effects=context.createGain();effects.gain.value=.72;effects.connect(master)}
   }
   const delay=ms=>new Promise(r=>setTimeout(r,ms));
+  // 解码和预取可以共用一个下载。只有孩子当前要听的那句可以重试一次。
+  async function forPlayback(name,token){
+    const initial=await load(name);
+    if(initial||!context||!enabled||token!==sequence||navigator.onLine===false)return initial;
+    await delay(240);
+    if(!enabled||token!==sequence)return null;
+    return load(name);
+  }
   async function speak(id,mode='natural',remember=true){
     if(!LINES[id])return;
     stop();const token=sequence;
@@ -124,7 +128,7 @@ const Sound = (() => {
       mode==='both'||id.endsWith('ok')?[1,0]:[1];
     if(!enabled){caption(LINES[id][which[0]],which[0]===1);return}
     unlock();
-    const ready=which.map(l=>load(VOICES[id][l]));
+    const ready=which.map(l=>forPlayback(VOICES[id][l],token));
     for(const [i,lang] of which.entries()){
       if(sequence!==token)return;
       const pending=setTimeout(()=>{if(sequence===token)pendingVoice(true)},460);
@@ -205,5 +209,5 @@ const Sound = (() => {
       default:tone(430,630,.145,.14);tone(730,775,.16,.06,'sine',.048);
     }
   }
-  return {connect,unlock,settings,prepare,preload,speak,replay,stop,quiet,fx,clear(){stop();last=null},get talking(){return !!active}};
+  return {connect,unlock,settings,prepare,preload,speak,replay,stop,quiet,fx,clear(){++hintVersion;stop();last=null},get talking(){return !!active}};
 })();

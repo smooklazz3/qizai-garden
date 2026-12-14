@@ -245,6 +245,9 @@ function startCare(g,s,badge){
  };
  g.c=c;g.cleanupFns.push(()=>c.clearArms?.());
  c.draw();
+ // 先让眼前的提示和图片加载。退出练习时，场景时钟会自动取消预取。
+ if(id==='K1')g.after(480,()=>Sound.prepare('qMealSit','qMealToTable','qMealLift','qMealDone'));
+ if(id==='K2')g.after(480,()=>Sound.prepare('qShoeSit','qShoeOther','qShoeDone'));
  prepareCareArt(id,s);
  if(hub&&Growth.note)toast(Growth.note,4200);
 }
@@ -334,7 +337,7 @@ CARE_VIEWS.K0=(c,s,d)=>{
      if(!g.pointer&&!g.speaking&&g.lastLine===first){pose(idea);g.prompt=wish;c.say(wish)}
    });
  }
- Sound.prepare(wish,'qMealWash','qShoeChoose','qHandsTap','qDrinkSit','qCookPick','qBathStart','qPlantSeed','qTidyPick','qHug');
+ Sound.prepare(wish,'qHug');
 
 };
 const roomKinds={

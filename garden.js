@@ -362,7 +362,7 @@ function startGarden(){
  document.addEventListener('dragstart',e=>e.preventDefault());
  document.addEventListener('pointerdown',e=>{if(e.isPrimary)Sound.unlock()},{capture:true,passive:true});
  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  const cacheWorker=new URL('./sw.js?v=5',location.href).href;
+  const cacheWorker=new URL('./sw.js?v=6',location.href).href;
   let requestedWorker=null;
   function cacheCurrentGame(){
    const active=navigator.serviceWorker.controller;

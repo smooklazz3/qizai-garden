@@ -27,7 +27,7 @@ const icons={
 const bookImage='<svg class="bookpic" aria-hidden="true" viewBox="0 0 58 46"><g stroke-linejoin="round"><path fill="#873C28" stroke="#873C28" stroke-width="3" d="M3 10Q14 5 29 13Q42 6 55 10V39Q43 35 29 42Q15 35 3 39Z"/><path fill="#E96C3B" stroke="#F58349" stroke-width="2" d="M3 7Q15 4 29 11Q43 4 55 7V36Q42 33 29 40Q15 33 3 36Z"/><path fill="#FFF7DF" stroke="#EBCA8B" stroke-width="1.5" d="M7 4Q19 1 29 9Q40 1 51 4V33Q41 30 29 37Q18 30 7 33Z"/><path stroke="#C19D70" stroke-width="2" d="M29 10V36"/><path stroke="#ACC39C" stroke-width="2.2" fill="none" stroke-linecap="round" d="M12 13q7-1 12 3M12 20q7-1 12 3M12 26q7-1 12 3"/><path fill="#EEAB29" d="m40 10 2.5 5 5 1-3.8 3.5.7 5-4.4-2-4.4 2 .7-5-3.8-3.5 5-1Z"/></g></svg>';
 function icon(name){return name==='book'?bookImage:svg(icons[name]||'')}
 function imageSrc(name){return readyArt.get(name)?.url||rawPicture(name)}
-function rawPicture(name){return 'art/'+name+'.webp'+(name==='title'?'?v=5':'')}
+function rawPicture(name){return 'art/'+name+'.webp'+(name==='title'?'?v=6':'')}
 const vertical=matchMedia('(max-aspect-ratio: 1/1)');
 const tallScenes=new Set(['hide','pond','swim','shore','seed','pour','dusk','grow','mirror','cloth','room','grass','dew','bedroom','sink','street']);
 function sceneName(name){return vertical.matches&&tallScenes.has(name)?'v-'+name:name}
