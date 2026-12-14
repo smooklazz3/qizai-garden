@@ -1,0 +1,5 @@
+{
+  "name":"七仔的小院 · 亲子互动绘本","short_name":"七仔的小院","lang":"zh-Hans",
+  "start_url":"./","scope":"./","display":"standalone","background_color":"#fff4d9","theme_color":"#fff2cf",
+  "icons":[{"src":"art/app.png","sizes":"256x256","type":"image/png"},{"src":"art/apple.png","sizes":"180x180","type":"image/png"}]
+}

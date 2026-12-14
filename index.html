@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff2cf">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="七仔的小院">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="陪七仔学吃饭、穿拖鞋、照料花草，边玩边听英语。给小朋友和家人的中英双语互动绘本。">
+<title>七仔的小院 · 亲子互动绘本</title>
+<link rel="apple-touch-icon" href="art/apple.png">
+<link rel="icon" href="art/app.png">
+<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="preload" href="art/yard.webp" as="image" fetchpriority="high">
+<link rel="preload" href="art/title.webp?v=5" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="rooms.css?v=5">
+<link rel="stylesheet" href="care.css?v=5">
+</head>
+<body>
+<main id="app" aria-label="七仔的小院">
+  <section id="world" aria-label="小院"></section>
+  <nav id="tools" aria-label="游戏操作"></nav>
+  <div id="subtitle" aria-live="polite"></div>
+  <div id="notice" role="status"></div>
+</main>
+<div id="overlay" hidden></div>
+<section id="opening" aria-label="打开小院" style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#fff5d9;color:#604127;text-align:center;font-family:system-ui,sans-serif">
+ <div>
+  <strong style="font-size:clamp(32px,6vmin,52px);color:#286c52">七仔的小院</strong>
+  <div class="slow-start">
+   <p>如果小院还没打开，请检查网络后重试。</p>
+   <form method="get"><button type="submit" style="display:inline-block;padding:16px 36px;border-radius:38px;background:#ffd270;font-weight:bold;font-size:21px;color:#573515">重新打开</button></form>
+   <noscript>请在浏览器中允许 JavaScript，再打开七仔的小院。</noscript>
+  </div>
+ </div>
+</section>
+<script defer src="stories.js?v=5"></script>
+<script defer src="places.js?v=5"></script>
+<script defer src="growth.js?v=5"></script>
+<script defer src="voices.js?v=5"></script>
+<script defer src="audio.js?v=5"></script>
+<script defer src="engine.js?v=5"></script>
+<script defer src="games.js?v=5"></script>
+<script defer src="playrooms.js?v=5"></script>
+<script defer src="rooms.js?v=5"></script>
+<script defer src="care.js?v=5"></script>
+<script defer src="routines.js?v=5"></script>
+<script defer src="garden.js?v=5"></script>
+</body>
+</html>
