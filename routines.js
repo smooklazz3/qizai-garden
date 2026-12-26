@@ -147,7 +147,12 @@ function warmMeal(c,s){
   const left=c.portrait?16:19,right=c.portrait?84:80;
   const more=littleLabel(c.act('more','q-spoon',[right,62,24,16],'再吃一口',null,()=>{s.bites=(s.bites||1)+1;c.next(6)},{begin:()=>c.say('qMealWant'),ms:650}),'再吃一口');
   const full=littleLabel(c.act('full','q-napkin',[left,62,21,15],'我吃饱了',null,next,{begin:()=>{c.say('qMealFull');pose(panda)},ms:1100}),'吃饱了');
-  c.prompt('qMealEnough',9,11,full);
+  if(options.language!=='zh'){
+   $('.little-label',more).textContent='More';
+   $('.little-label',full).textContent='All done';
+  }
+  // 两种回答都有效，不用小手指着其中一个催孩子选。
+  c.prompt('qMealEnough',9,11);
  }else if(step===10){
   const b=c.act('wipe','q-napkin',[20,68,23,19],'用餐巾擦擦嘴',[...mouth,18,15],next,{sound:'swish',hold:660,begin:(el,d,t)=>c.later(t,()=>pose(el,'wiping',630))});
   c.aim([...mouth,15,13]);c.prompt('qMealWipe',10,11,b);
@@ -203,10 +208,10 @@ CARE_VIEWS.K2=(c,s,d)=>{
    },{ms:880,begin:()=>c.say(name==='duck'?'qShoeDuck':'qShoeFrog')});
    img('q-'+name+'side','second-shoe',b);
    b.classList.add('choose-pair');
-   return littleLabel(b,label);
+   return littleLabel(b,options.language==='zh'?label:name==='duck'?'Duck':'Frog');
   };
-  const a=select('duck',27,'小鸭拖鞋'),b=select('frog',73,'青蛙拖鞋');
-  c.prompt('qShoeChoose',1,7,a);return
+  select('duck',27,'小鸭拖鞋');select('frog',73,'青蛙拖鞋');
+  c.prompt('qShoeChoose',1,7);return
  }
  if(step===1){
   c.art('t-chair',[69,56,34,40]);

@@ -1,0 +1,161 @@
+:root{--talk-ready:1}
+.home-world .yard-paths .yard-talk{background:linear-gradient(#337fbb,#325d9c);color:#fff9e8;box-shadow:0 .17em #233e77,0 .27em #ffdf90,0 .42em .4em #754a2742}
+.yard-talk svg{width:1.47em}
+.home-world .yard-paths:has(.yard-talk){gap:min(2vw,2.2vmin)}
+@media(orientation:landscape){
+ .home-world .home-toy{top:66%;--toy-size:min(22vw,26vh)}
+}
+@media(max-height:570px) and (orientation:landscape){
+ .home-world .home-toy{top:62%;--toy-size:24vh}
+}
+.talk-book{width:min(94vw,121vh,1240px);--pad:clamp(12px,2.4vmin,28px)}
+.talk-lead,.talk-note{text-align:center;font-size:clamp(16px,2.36vmin,28px);line-height:1.48;color:#69462a}
+.talk-note{font-size:clamp(14px,2.05vmin,23px)}
+.talk-grid{display:grid;gap:2.3vmin;grid-template-columns:repeat(3,1fr);margin:2.6vmin 0 3.2vmin}
+.talk-card{--tint:#d8efe4;flex-direction:column;background:#fffff7;border:clamp(3px,.47vmin,6px) solid white;border-radius:3.45vmin;box-shadow:0 .54vmin #ebcb92,0 .8vmin 1.38vmin #8e552b30;overflow:hidden;padding-bottom:1.05vmin}
+.talk-card:nth-child(2){--tint:#ffe1b7}.talk-card:nth-child(3){--tint:#c7ecfb}.talk-card:nth-child(4){--tint:#ffebb9}.talk-card:nth-child(5){--tint:#e4f2c3}.talk-card:nth-child(6){--tint:#e0def9}
+.talk-pic{width:100%;height:clamp(84px,16.5vmin,200px);background:radial-gradient(ellipse at bottom,#fffffff5,transparent 77%),var(--tint);position:relative;display:grid;place-items:center}
+.talk-pic:after{content:"";position:absolute;bottom:-1px;width:112%;height:10%;border-radius:100% 100% 0 0;background:#fffff7}
+.talk-pic img{position:absolute;width:83%;height:89%;object-fit:contain;filter:drop-shadow(0 .4vmin .2vmin #754a2736);z-index:1}
+.talk-card strong{font-size:clamp(18px,3.1vmin,34px)}
+.talk-en,.talk-cue,.talk-object span{font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:820;color:#246753;line-height:1.15}
+.talk-en{font-size:clamp(16px,2.55vmin,27px)}
+.talk-advice{background:#ecf4dc;padding:.85em 1em;border-radius:1.15em;line-height:1.58;margin:1em 0}
+.talk-advice h3{color:#296658}
+.talk-advice p,.talk-permission p{margin:.46em 0}
+.talk-permission p{line-height:1.55}
+.talk-permission .action-row{margin:1em 0}
+#app[data-place=talk] #subtitle{display:none}
+#app[data-place=talk] .talk-badge{padding:0;top:var(--safe-t);pointer-events:auto}
+.talk-title,.talk-dock button{border-radius:4em;color:#724622;gap:.36em;font-size:clamp(17px,2.7vmin,31px);letter-spacing:.01em;font-weight:820;min-height:var(--tool);padding:0 .98em;white-space:nowrap}
+.talk-title{min-height:calc(var(--tool) - 5px)}
+.talk-title i{height:.42em;width:.42em;transform:rotate(45deg);border-bottom:.12em solid;border-right:.12em solid;margin:-.2em .15em 0}
+.talk-title svg,.talk-dock svg{width:1.43em;flex:none}
+.talk-dock{position:absolute;bottom:var(--safe-b);left:var(--safe-l);right:var(--safe-r);display:flex;align-items:center;justify-content:center;gap:2vmin;z-index:4}
+.talk-dock button{background:#fff9e9;box-shadow:0 .45vmin #ce9050,0 .88vmin 1.2vmin #81442440;border:.38vmin solid #fffdec}
+.talk-dock .talk-help,.talk-dock .talk-restart{color:#fffcee;background:#24775f;box-shadow:0 .45vmin #17523e,0 .88vmin 1.2vmin #81442440}
+.talk-dock .talk-swap,.talk-dock .talk-mic[aria-pressed=true]{background:#ffdf86}
+.talk-dock button:active{translate:0 3px}
+.talk-dock button:disabled{filter:saturate(.52)}
+.talk-stage{position:absolute;inset:0 0 calc(var(--safe-b) + var(--tool) + 2vmin);pointer-events:none}
+.talk-back{background-size:100% 100%;transition:filter 1.2s}
+.talk-scene[data-story=T1] .talk-back,.talk-scene[data-story=T2] .talk-back,.talk-scene[data-story=T3] .talk-back{bottom:calc(var(--safe-b) + var(--tool));height:auto}
+.talk-scene[data-story=T1]{background:#e8d2b2}
+.talk-scene[data-story=T2]{background:repeating-linear-gradient(90deg,#f7c77869 0 5vw,transparent 5vw 10vw),#ffeabc}
+.talk-scene[data-story=T3]{background:#68aeae}
+.talk-scene[data-story=T6] .talk-back{background-size:cover;background-position:center 15%}
+.talk-scene.dark .talk-back{filter:brightness(.47) saturate(.65) hue-rotate(14deg)}
+.talk-bubble{position:absolute;top:calc(var(--safe-t) + var(--tool) + 4vmin);left:50%;transform:translateX(-50%);width:max-content;max-width:87vw;text-align:center;pointer-events:none;z-index:2;border:.45vmin solid #fffdf5;background:#fff9eb;box-shadow:0 .5vmin #e3b76e,0 .86vmin 1.5vmin #7a461837;border-radius:4.6vmin;padding:2vmin 3.1vmin 1.45vmin;min-width:32vmin}
+.talk-state{display:table;margin:-3.55vmin auto .45vmin;padding:.12em .86em;border-radius:3em;letter-spacing:.04em;font-weight:820;color:white;background:#376c9a;font-size:clamp(15px,2.52vmin,28px);border:2px solid #fff9e9}
+.talk-scene[data-phase=wait] .talk-state{background:#28745d}
+.talk-scene.hearing .talk-state{background:#b94729}
+.talk-scene.hearing .talk-state:before{content:"";display:inline-block;vertical-align:middle;background:#ffe085;border-radius:50%;height:.65em;width:.65em;margin-right:.3em;animation:say-light 1.1s infinite alternate}
+.talk-cue{font-size:clamp(23px,4.65vmin,57px);text-wrap:balance}
+.talk-guide{font-size:clamp(15px,2.25vmin,28px);margin-top:.46vmin;white-space:normal}
+.talk-scene[data-phase=end] .talk-guide{max-width:29em;text-wrap:balance}
+.talk-prop,.talk-sitter,.talk-object,.planted-flower{position:absolute;filter:drop-shadow(.12vmin .78vmin .38vmin #60301443);object-fit:contain;pointer-events:none}
+.talk-panda,.talk-sitter{width:32%;height:48%;bottom:3%;left:34%;object-position:bottom}
+.talk-object{--lift:0deg;display:flex;flex-direction:column;width:27%;height:38%;bottom:4%;pointer-events:auto;gap:.9vmin;justify-content:center;z-index:1;border-radius:40%;transform-origin:center 73%}
+.talk-object.left{left:6%;--lift:-4deg}
+.talk-object.right{right:6%;--lift:4deg}
+.talk-object img,.talk-object svg{object-fit:contain;width:98%;height:calc(100% - 8vmin);min-height:0;filter:drop-shadow(0 .4vmin .05vmin #6c401e34)}
+.talk-object span{color:#664125;font-size:clamp(20px,3.85vmin,46px);padding:.16em .67em;border-radius:2em;background:#fffbe5;border:.4vmin solid #fff;box-shadow:0 .38vmin #dbac70;position:relative}
+.talk-object.showing span,.talk-object.picked span{background:#ffdd79}
+.talk-object.showing img,.talk-object.showing svg,.talk-object.picked img,.talk-object.picked svg{animation:say-pick .75s both;filter:drop-shadow(0 0 1.3vmin #fff9ab)}
+.talk-object:active{scale:.92}
+.talk-scene[data-phase=result] .talk-object:not(.picked),.talk-scene[data-phase=end] .talk-object:not(.picked){visibility:hidden}
+.talk-scene[data-phase=end] .talk-object.picked{visibility:hidden}
+.talk-scene[data-story=T1] .talk-panda{height:35%;bottom:23%;left:60%}
+.talk-light{position:absolute;height:30%;aspect-ratio:160/372;left:11%;bottom:25%;filter:drop-shadow(0 .5vmin .35vmin #61421461)}
+.talk-light img{width:100%;height:100%;filter:brightness(.54)}
+.talk-light i{position:absolute;top:8.3%;left:24%;width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffcc92,#ff4726 37%,#d42714);box-shadow:0 0 1.55vmin .24vmin #ff5c32}
+.rolling .talk-light i{top:50%;background:radial-gradient(circle at 36% 30%,#edffbe,#89e946 37%,#288c44);box-shadow:0 0 1.55vmin .24vmin #85ff54}
+.talk-object.solo{width:36%;height:39%;left:32%;bottom:1%}
+.talk-scene[data-story=T1] .talk-object{left:13%;height:35%;width:34%;bottom:0;transition:left 1.55s ease-in-out}
+.talk-scene[data-story=T1].rolling .talk-object{left:53%}
+.talk-scene[data-story=T1] .talk-object span{position:absolute;bottom:78%;left:68%}
+.talk-scene[data-story=T1][data-turn=stop] .talk-object span{left:5%}
+.talk-scene[data-story=T1] .talk-object img{width:100%;height:91%;animation:none}
+.talk-scene[data-story=T1][data-phase=result]:not(.rolling) .talk-object{left:53%;transition:none}
+.talk-scene[data-story=T1][data-turn=stop] .talk-object img{animation:say-drive 1.4s ease-in-out infinite alternate}
+.talk-scene[data-story=T1][data-turn=stop][data-phase=result] .talk-object img{animation-play-state:paused}
+.talk-scene[data-story=T2] .talk-panda{height:44%;bottom:14%}
+.talk-gift{width:17%;height:19%;left:41.5%;bottom:3%;z-index:1}
+.talk-serve{animation:say-serve 1s ease-out}
+.talk-duck,.talk-scene[data-turn=refill] .talk-object{width:30%;height:40%;bottom:6%;left:12%}
+.talk-scene[data-turn=pop] .talk-object{left:50%;bottom:8%;height:43%}
+.talk-scene[data-turn=pop] .talk-object img{animation:bob 3.4s ease-in-out infinite}
+.tiny-bubble{width:8vmin;height:8vmin;left:calc(68% - 4vmin);top:calc(69% - 4vmin);animation:say-burst 1.04s ease-out forwards}
+.fresh-bubble{width:16%;height:22%;bottom:22%;left:48%;animation:say-foam 1.28s both}
+.fresh-1{left:60%;bottom:41%;width:10%}.fresh-2{left:68%;bottom:21%;width:22%}
+.talk-scene[data-story=T5] .talk-panda{height:38%;bottom:12%}
+.planted-flower{display:block;bottom:0;left:calc(33% + 8.5% * var(--index));width:8.5%;height:auto;z-index:1}
+.planted-flower svg{width:100%}
+.talk-bloom{animation:say-grow .68s both}
+.talk-scene[data-story=T6] .talk-object{left:auto;right:1%;bottom:6%;width:23%;height:29%}
+.talk-scene[data-story=T6] .talk-bubble{left:25%;max-width:44vw}
+.talk-scene[data-story=T6] .talk-object span{font-size:clamp(17px,3.2vmin,36px)}
+.talk-scene.dark .talk-object{visibility:hidden}
+@keyframes say-light{to{opacity:.5}}
+@keyframes say-pick{45%{transform:rotate(var(--lift)) scale(1.16)}}
+@keyframes say-drive{to{transform:translateX(-19%) translateY(-2%)}}
+@keyframes say-serve{from{transform:scale(.4) translateY(-95%)}55%{transform:scale(1.22)}}
+@keyframes say-burst{from{transform:rotate(var(--a)) scale(.3)}to{transform:rotate(var(--a)) translateY(-22vmin) scale(.28);opacity:0}}
+@keyframes say-foam{from{transform:translate(-90%,55%) scale(.14)}}
+@keyframes say-grow{from{transform:scale(.1);transform-origin:bottom}}
+@media(max-aspect-ratio:1/1){
+ .talk-grid{grid-template-columns:repeat(2,1fr);gap:2vmin}
+ .talk-pic{height:15vmin}
+ .talk-bubble{top:calc(var(--safe-t) + var(--tool) + 5.5vmin)}
+ .talk-panda,.talk-sitter{height:38%;width:44%;left:28%;bottom:24%}
+ .talk-object{bottom:2%;width:37%;height:30%}
+ .talk-scene[data-story=T2] .talk-panda{bottom:25%;height:37%}
+ .talk-gift{bottom:20%;height:13%;width:17%}
+ .talk-scene[data-story=T1] .talk-panda{left:52%;width:40%;bottom:28%;height:27%}
+ .talk-light{height:21%;bottom:28%}
+ .planted-flower{left:calc(26% + 12% * var(--index));width:12%;bottom:31%}
+ .talk-scene[data-story=T5] .talk-panda{margin-bottom:15%}
+ .talk-scene[data-story=T1] .talk-object{height:28%;width:45%;left:6%;bottom:1.8%}
+ .talk-scene[data-story=T1].rolling .talk-object,.talk-scene[data-story=T1][data-phase=result]:not(.rolling) .talk-object{left:49%}
+ .talk-scene[data-story=T1] .talk-object span{left:30%;bottom:83%}
+ .talk-scene[data-turn=pop] .talk-object{height:38%;left:49%;width:43%;bottom:18%}
+ .talk-scene[data-turn=refill] .talk-object,.talk-duck{left:6%;width:40%;height:32%}
+ .talk-scene[data-story=T5] .talk-panda{bottom:26%;height:32%}
+ .talk-scene[data-story=T6] .talk-bubble{left:50%;max-width:88vw}
+ .talk-scene[data-story=T6] .talk-object{left:4%;right:auto;width:36%;height:26%;bottom:1%}
+ .talk-scene[data-story=T6] .talk-back{background-position:54% 50%}
+}
+@media(max-width:620px){
+ .home-world .yard-paths:has(.yard-talk) button:is(.shelf,.yard-care){padding-inline:.46em;letter-spacing:0;gap:.1em;font-size:clamp(13px,3.55vw,18px)}
+ .home-world .yard-paths:has(.yard-talk) :is(svg,img,.bookpic){width:1.25em}
+ .talk-title,.talk-dock button{font-size:clamp(14px,3.7vw,18px);min-height:46px;gap:.19em;padding:0 .63em}
+ .talk-card strong{font-size:17px}.talk-en{font-size:15px}.talk-pic{height:clamp(75px,20vw,106px)}
+ .talk-grid{gap:3.15vmin}
+ .talk-bubble{width:89%;padding:2vmin 3vmin}
+ .talk-state{margin-top:-4.75vmin}
+ .talk-cue{font-size:clamp(21px,5.8vw,30px)}
+ .talk-guide{font-size:14px}
+ .talk-object span{font-size:clamp(16px,4.6vw,21px)}
+}
+@media(max-width:465px){
+ #app[data-place=talk] .talk-badge{left:calc(50% - 7vw)}
+ .talk-title svg{display:none}
+ .talk-title{font-size:16px;letter-spacing:0}
+ .talk-dock{gap:1vw}
+ .talk-dock button{padding-inline:1.9vw;font-size:3.55vw}
+}
+@media(max-width:353px){
+ .home-world .yard-paths:has(.yard-talk) :is(svg,img,.bookpic){display:none}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .talk-bubble{top:calc(var(--safe-t) + var(--tool) + 5vmin);padding:2vmin 4vmin}
+ .talk-state{font-size:13px;margin-top:-5.5vmin}
+ .talk-cue{font-size:20px}
+ .talk-guide{font-size:13px}
+ .talk-dock button,.talk-title{min-height:44px;font-size:16px}
+ .talk-pic{height:66px}
+ .talk-scene[data-story=T1] .talk-panda{height:28%}
+ .talk-scene[data-turn=pop] .talk-object{bottom:4%;height:40%}
+ .talk-scene[data-story=T2] .talk-panda{height:37%;bottom:12%}
+ .talk-object span{font-size:18px}
+}

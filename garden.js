@@ -20,7 +20,7 @@ function startClock(){
 }
 function freeze(){
  if(play.paused)return;
- pauseClock();play.paused=true;game?.pause();Sound.quiet();app.classList.add('frozen');
+ pauseClock();play.paused=true;game?.stopTalk?.();game?.pause();Sound.quiet();app.classList.add('frozen');
 }
 function syncTools(){
  const sound=$('.tool.sound',tools);if(!sound)return;
@@ -29,6 +29,10 @@ function syncTools(){
 }
 function unfreeze(){
  Sound.quiet();closePanel();syncTools();play.paused=false;app.classList.remove('frozen');game?.resume();startClock();
+ if(game?.talk){
+   if(options.language==='zh'){home();return}
+   game.resumeTalk();
+ }
 }
 function restartSession(){
  play.started=false;play.ended=false;play.stopSoon=false;play.rounds=0;play.elapsed=0;play.since=0;
@@ -37,9 +41,10 @@ function restartSession(){
 function endWarning(){
  if(play.stopSoon||play.ended)return;
  play.stopSoon=true;play.closingAt=currentTime();
+ game?.stopTalk?.();
  Sound.speak('soon','natural',false);
 }
-const gardenModulesReady=typeof play==='object'&&typeof AUDIO_PARTS==='object'&&typeof ACTIVITIES==='object'&&!!ACTIVITIES&&typeof startRoom==='function'&&typeof Sound==='object'&&typeof Round==='function'&&
+const gardenModulesReady=typeof play==='object'&&typeof AUDIO_PARTS==='object'&&typeof ACTIVITIES==='object'&&!!ACTIVITIES&&typeof startRoom==='function'&&typeof startTalk==='function'&&typeof createTalkMeter==='function'&&typeof Sound==='object'&&typeof Round==='function'&&
  typeof startCare==='function'&&typeof Growth==='object'&&typeof CARE_VIEWS==='object'&&Object.keys(CARE).every(id=>typeof CARE_VIEWS[id]==='function')&&
  typeof STORIES==='object'&&typeof ROOM_GAMES==='object'&&Object.keys(ROOMS).every(id=>typeof ROOM_GAMES[id[0]]==='function')&&typeof GAMES==='object'&&Object.keys(STORIES).every(id=>typeof GAMES[id]==='function');
 function setupLock(){
@@ -111,6 +116,10 @@ function home(fresh=false){
  const bar=make('nav','yard-paths',world);bar.setAttribute('aria-label','去哪里玩');
  const care=button('七仔的家',()=>openGame('K0',true),'yard-care',bar,childImage('q-cottage')+'<span>七仔的家</span>');
  bar.prepend(shelf);bar.append(listen);
+ if(options.language!=='zh'){
+   const talk=button('开口说英语',openTalkBook,'shelf yard-talk',bar,talkIcon+'<span>说英语</span>');
+   talk.setAttribute('aria-haspopup','dialog');
+ }
  care.dataset.care='K0';
  if(options.language==='zh'){listen.setAttribute('aria-label','听听找找，选个地方');$('span',listen).textContent='听一听'}
  const snd=tool('sound','开关声音',(_,b)=>toggleSound(b),'left');syncSound(snd);
@@ -126,14 +135,14 @@ function nearbyLines(id){
 }
 function leaveRound(){
  if(game&&!game.done&&play.view==='game'&&!play.ended){
-   if(game.care&&(!routines.includes(game.id)||game.id==='K8'))return;
+   if(game.talk||game.care&&(!routines.includes(game.id)||game.id==='K8'))return;
    const snapshot=structuredCloneSafe(game.state);if(game.room)delete snapshot.panelMode;
    saved.set(game.id,snapshot);
  }
 }
 function structuredCloneSafe(o){return JSON.parse(JSON.stringify(o))}
 function openGame(id,reset=false,variant=null){
- if(play.ended||!Object.hasOwn(ACTIVITIES,id))return;
+ if(play.ended||!Object.hasOwn(ACTIVITIES,id)||(isTalk(id)&&options.language==='zh'))return;
  if(play.stopSoon||reachedLimit())return rest();
  if(!overlay.hidden)closePanel();
  if(game&&game.id!==id){
@@ -149,14 +158,15 @@ function openGame(id,reset=false,variant=null){
  tool('home','回小院',()=>home(),'left');
  tool('sound','再听一遍',(_,b)=>{
    if(!options.sound){options.sound=true;savePrefs();Sound.unlock();syncTools()}
-   if(game.room||game.care){game.repeat();return}
+   if(game.room||game.care||game.talk){game.repeat();return}
    if(game.done)game.say(game.endLine||id+'ok',game.endLine==='there'?'natural':'both');
    else game.say(game.locked&&game.lastLine?game.lastLine:game.prompt||id+'ask');
  },'right');
  syncTools();
  tool('pause','暂停',()=>pauseGame(),'right');
  const badge=make('div','story-name',tools);badge.textContent=ACTIVITIES[id].title;
- if(isCare(id))startCare(game,data,badge);
+ if(isTalk(id))startTalk(game,badge);
+ else if(isCare(id))startCare(game,data,badge);
  else if(isRoom(id))startRoom(game,data,badge);
  else {GAMES[id](game,data);game.start()}
  world.classList.add('turn-page');
@@ -183,7 +193,7 @@ function rest(){
  Sound.fx('night');if(options.sound)Sound.speak('bye');
  if(options.rotate){
    const ids=Object.keys(ROOMS).filter(id=>!options.slots.includes(id)&&id[0]!==last?.[0]&&id[0]!==options.slots[0][0]);
-   options.slots=[last&&!isCare(last)?last:options.slots[0],ids[Math.floor(Math.random()*ids.length)]];savePrefs()
+   options.slots=[last&&!isCare(last)&&!isTalk(last)?last:options.slots[0],ids[Math.floor(Math.random()*ids.length)]];savePrefs()
  }
 }
 
@@ -250,11 +260,14 @@ function pauseGame(){
  const p=panel('歇一歇','pause-panel',unfreeze);
  const c=make('div','pause-hero',p);img('rest','',c);
  const row=make('div','action-row',p);
- button('接着玩',()=>{unfreeze();Sound.fx('tap');if(game&&!game.done&&!game.locked){if(game.room||game.care)game.repeat();else game.say(game.prompt||game.id+'ask')}},'primary',row,icon('play')+'接着玩');
+ button('接着玩',()=>{unfreeze();Sound.fx('tap');if(game&&!game.talk&&!game.done&&!game.locked){if(game.room||game.care)game.repeat();else game.say(game.prompt||game.id+'ask')}},'primary',row,icon('play')+'接着玩');
  button('结束这次',rest,'secondary',row,icon('moon')+'结束这次');
  const prefs=make('div','pause-list',p);
  const s=button('声音',(_,b)=>{toggleSound(null);b.innerHTML=icon(options.sound?'sound':'mute')+(options.sound?'声音开启':'已静音')},'quiet-button',prefs,icon(options.sound?'sound':'mute')+(options.sound?'声音开启':'已静音'));
- if(game?.care){
+ if(game?.talk){
+  button('重玩这一幕',()=>openGame(game.id,true),'quiet-button',prefs,icon('replay')+'重玩这一幕');
+  button('换个场景',openTalkBook,'quiet-button',prefs,talkIcon+'换个场景');
+ }else if(game?.care){
   if(routines.includes(game.id)&&!game.done)button('重新练习',()=>openGame(game.id,true),'quiet-button',prefs,icon('replay')+'重新练习');
   button('回到七仔的家',()=>openGame('K0',true),'quiet-button',prefs,icon('home')+'七仔的家');
  }else if(game&&!game.done){
@@ -270,7 +283,7 @@ function pauseGame(){
  }
  button('家长设置',()=>parentGate(true),'quiet-button',prefs,icon('lock')+'家长设置');
 }
-function parentGate(fromPause=false){
+function parentGate(fromPause=false,onPass=parentHub,note='这里可以调整语言、陪玩时长和首页活动。'){
  freeze();
  const dismiss=()=>{familyGate.latched=false;if(fromPause)pauseGame();else unfreeze()};
  const p=panel('请家长来帮忙','gate-panel',dismiss);
@@ -278,14 +291,15 @@ function parentGate(fromPause=false){
  const box=make('p','gate-ask',p);box.textContent='请点出 '+a+' + '+b+' 的答案';
  const opts=make('div','numbers',p);
  for(const val of [right-2,right,right+1].sort(()=>Math.random()-.5)){
-   button(String(val),()=>{if(val===right){familyGate.latched=false;parentHub()}else dismiss()},'',opts);
+   button(String(val),()=>{if(val===right){familyGate.latched=false;onPass()}else dismiss()},'',opts);
  }
- make('p','hint',p).textContent='这里可以调整语言、陪玩时长和首页活动。';
+ make('p','hint',p).textContent=note;
 }
 function parentHub(){
  const dismiss=()=>{familyGate.latched=false;if(play.ended){closePanel();play.paused=false;app.classList.remove('frozen')}else if(game){unfreeze()}else{unfreeze();home()}};
  const p=panel('家长小屋','parents',dismiss);
  careParents(p);
+ talkParents(p);
  const intro=make('div','intro',p);
  make('h3','',intro).textContent='放在首页的两个活动';
  make('span','hint',intro).textContent='点图片可以更换';
@@ -340,7 +354,7 @@ let gardenReady=false;
 function startGarden(){
  if(gardenReady||!gardenModulesReady)return;
  const css=getComputedStyle(document.documentElement);
- if(!['--tool','--places-ready','--care-ready'].every(k=>css.getPropertyValue(k)))return;
+ if(!['--tool','--places-ready','--care-ready','--talk-ready'].every(k=>css.getPropertyValue(k)))return;
  gardenReady=true;
  setInterval(()=>{
   if(!play.started||play.ended||play.paused||!play.since)return;
@@ -362,7 +376,7 @@ function startGarden(){
  document.addEventListener('dragstart',e=>e.preventDefault());
  document.addEventListener('pointerdown',e=>{if(e.isPrimary)Sound.unlock()},{capture:true,passive:true});
  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  const cacheWorker=new URL('./sw.js?v=6',location.href).href;
+  const cacheWorker=new URL('./sw.js?v=7',location.href).href;
   let requestedWorker=null;
   function cacheCurrentGame(){
    const active=navigator.serviceWorker.controller;

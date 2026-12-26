@@ -1,10 +1,10 @@
 'use strict';
 // Cache only this game's named static files. No login response or unrelated route is stored.
-importScripts('./files.js?v=6');
+importScripts('./files.js?v=7');
 const PREFIX='tuantuan-yard@'+self.registration.scope+'#';
 const CURRENT=PREFIX+RELEASE,ALLOWED=new Map(FILES.map(f=>[new URL(f,self.registration.scope).href,f]));
 const ROOT=new URL('./',self.registration.scope).href;
-const matchKey=url=>url===ROOT?'index.html':ALLOWED.get(url.replace(/\?v=6$/,''));
+const matchKey=url=>url===ROOT?'index.html':ALLOWED.get(url.replace(/\?v=7$/,''));
 function valid(response,key){
  if(!response?.ok||response.redirected||response.status!==200)return false;
  if(new URL(response.url).origin!==self.location.origin)return false;
@@ -23,7 +23,7 @@ async function save(store,key){
  const url=new URL(key,ROOT).href;
  if(await store.match(url))return true;
  try{
-   const target=key==='index.html'?ROOT:(/\.(js|css)$/.test(key)||key==='art/title.webp'||key==='manifest.webmanifest')?url+'?v=6':url;
+   const target=key==='index.html'?ROOT:(/\.(js|css)$/.test(key)||key==='art/title.webp'||key==='manifest.webmanifest')?url+'?v=7':url;
    // 让图片与带版本号的资源复用浏览器刚刚下载的文件，减少与当前动作争用网络。
    const request=new Request(target,{cache:key==='index.html'?'no-cache':'default',credentials:'same-origin',redirect:'error',priority:'low'});
    const res=await fetch(request);return await keep(store,key,res)

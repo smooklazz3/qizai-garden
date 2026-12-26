@@ -57,13 +57,15 @@ const Sound = (() => {
   }
   let hintVersion=0;
   // 页面切换后，旧场景未开始的预取让位给新场景。静音不发起预取。
-  async function prepare(...ids){
+  function prepare(...ids){return queuePacks(ids,language==='mix'?[1,0]:[language==='zh'?0:1])}
+  function prepareEnglish(...ids){return queuePacks(ids,[1])}
+  async function queuePacks(ids,indexes){
     const version=++hintVersion;
     if(!enabled||location.protocol==='file:')return;
     const names=new Set();
     for(const id of ids){
       const pair=VOICES[id];if(!pair)continue;
-      for(const index of language==='mix'?[1,0]:[language==='zh'?0:1]){
+      for(const index of indexes){
         const file=AUDIO_PARTS[pair[index]][0];
         if(!FIRST_AUDIO[file]&&!packs.has(file))names.add(file)
       }
@@ -124,7 +126,7 @@ const Sound = (() => {
     if(!LINES[id])return;
     stop();const token=sequence;
     if(remember)last=[id,mode];
-    const which=mode==='zh'?[0]:mode==='en'?[1]:language==='zh'?[0]:language==='en'?[1]:
+    const which=mode==='zh'?[0]:mode==='en'||mode==='talk'?[1]:language==='zh'?[0]:language==='en'?[1]:
       mode==='both'||id.endsWith('ok')?[1,0]:[1];
     if(!enabled){caption(LINES[id][which[0]],which[0]===1);return}
     unlock();
@@ -159,7 +161,10 @@ const Sound = (() => {
       if(sequence!==token)return;
       if(i<which.length-1)await delay(360);
     }
-    await delay(670);if(sequence===token)caption('');
+    // 接话的气泡会自己保留字幕。Ready, set… 说完就交棒，免得漏掉孩子很快接的 Go。
+    if(mode!=='talk')await delay(670);
+    else if(id!=='sayReady')await delay(220);
+    if(sequence===token)caption('');
   }
   function replay(){if(last)speak(...last)}
   function tone(f,end,len,volume=.16,shape='sine',offset=0) {
@@ -209,5 +214,8 @@ const Sound = (() => {
       default:tone(430,630,.145,.14);tone(730,775,.16,.06,'sine',.048);
     }
   }
-  return {connect,unlock,settings,prepare,preload,speak,replay,stop,quiet,fx,clear(){++hintVersion;stop();last=null},get talking(){return !!active}};
+  return {connect,unlock,settings,prepare,prepareEnglish,preload,speak,replay,stop,quiet,fx,clear(){++hintVersion;stop();last=null},get talking(){return !!active},
+    // 麦克风仅由家长在当前游戏确认后开启，复用已由触摸解锁的音频上下文。
+    talkMeter(onLost){unlock();return createTalkMeter(context,onLost)}
+  };
 })();

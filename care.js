@@ -163,7 +163,12 @@ function startCare(g,s,badge){
     if(!this.silent)g.askTimer=c.later(125,intro);
    },
    say(line){if(g.live()){stopInvitation();g.say(line,'both')}},
-   help(){if(!g.focus)return;$$('.care-hand',layer).forEach(x=>x.remove());guide(g.focus);g.focus.classList.add('hinted')},
+   help(){
+    // 自选步骤不替孩子决定。主动要求帮助时，同时标出所有选项。
+    const targets=g.focus?[g.focus]:$$('.ready[data-action]',layer);
+    $$('.care-hand',layer).forEach(x=>x.remove());
+    for(const target of targets){guide(target);target.classList.add('hinted')}
+   },
    tap(key,pic,rect,label,fn,cls='',cfg={}){
      const b=g.target(label,pic,...rect,(el,e,d)=>{fn(el,d,e)},'care-item '+cls,{noHint:true,rapid:true,keepPrompt:true,silentTap:true,...cfg});
      b.dataset.action=key;return b;

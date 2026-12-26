@@ -2936,6 +2936,54 @@ const LINES = {
  "qWordSink": [
   "水龙头。",
   "A faucet."
+ ],
+ "sayReady": [
+  "小汽车，出发喽！",
+  "Ready, set…"
+ ],
+ "sayGo": [
+  "出发啦！",
+  "Go!"
+ ],
+ "sayPop": [
+  "泡泡破啦！",
+  "Pop!"
+ ],
+ "sayMore": [
+  "还想再吃一口。",
+  "More!"
+ ],
+ "sayDone": [
+  "我吃饱啦！",
+  "All done!"
+ ],
+ "sayApple": [
+  "苹果。",
+  "Apple!"
+ ],
+ "sayBanana": [
+  "香蕉。",
+  "Banana!"
+ ],
+ "sayPear": [
+  "一个梨。",
+  "Pear!"
+ ],
+ "sayOrange": [
+  "一个橙子。",
+  "Orange!"
+ ],
+ "sayBerry": [
+  "小草莓。",
+  "Strawberry!"
+ ],
+ "sayDuck": [
+  "小鸭。",
+  "Duck!"
+ ],
+ "sayFrog": [
+  "小青蛙。",
+  "Frog!"
  ]
 };
 const VOICES = {
@@ -5362,6 +5410,54 @@ const VOICES = {
  "qWordSink": [
   "zh2-bed65d1da665",
   "en2-9aabc5a8d30f"
+ ],
+ "sayReady": [
+  "zh2-c5189034a7f7",
+  "en2-c2ca9707860a"
+ ],
+ "sayGo": [
+  "zh2-e614f61077ba",
+  "en2-e95c396138aa"
+ ],
+ "sayPop": [
+  "zh2-efbc27892d2b",
+  "en2-fdcd55f4fe18"
+ ],
+ "sayMore": [
+  "zh2-3a9fc2fba601",
+  "en2-a751f416a153"
+ ],
+ "sayDone": [
+  "zh2-a7710148e9ad",
+  "en2-311729708567"
+ ],
+ "sayApple": [
+  "zh2-4edbdbac0f7d",
+  "en2-6c02ad744061"
+ ],
+ "sayBanana": [
+  "zh2-dd08ca1d26f5",
+  "en2-91b96b5d6c40"
+ ],
+ "sayPear": [
+  "zh2-711ea472be51",
+  "en2-9c857304ff01"
+ ],
+ "sayOrange": [
+  "zh2-d179c4e7a0fa",
+  "en2-248f2150eae0"
+ ],
+ "sayBerry": [
+  "zh2-e7c289f5195c",
+  "en2-4fd2a2d2a2b0"
+ ],
+ "sayDuck": [
+  "zh2-4126bfeb03a7",
+  "en2-7f0b8dc9c175"
+ ],
+ "sayFrog": [
+  "zh2-e9d99fafce6a",
+  "en2-75878c958677"
  ]
 };
 const WORDS = {

@@ -16,7 +16,7 @@ const CARE={
 };
 if(typeof ACTIVITIES!=='undefined'&&ACTIVITIES)for(const [id,[title,icon,off]] of Object.entries(CARE))ACTIVITIES[id]={title,icon,off};
 const isCare=id=>Object.hasOwn(CARE,id);
-const together=id=>(isCare(id)?ACTIVITIES[id].off:SCENES[id?.[0]]?.off)||'放下平板，和家人一起玩一会儿吧。';
+const together=id=>ACTIVITIES[id]?.off||SCENES[id?.[0]]?.off||'放下平板，和家人一起玩一会儿吧。';
 const routines=['K1','K2','K3','K4','K5','K6','K7','K8'];
 const palSteps=[0,1,3,6,10,15,21,28,36,48];
 const palNames=['小熊','小猪','小狐狸','小狮子','小象','小狗','长颈鹿','小企鹅','小恐龙','小羊'];
